@@ -4,4 +4,8 @@ The Arduino Wire library is used for I2C communication. It is often used in the 
 * [Explanation of the functions of the Wire library](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/Explanation-of-the-functions-of-the-Wire-library)
 * [Check for bus errors ?](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/Check-for-bus-errors-%3F)
 
+
+***
+
+
 Nick Gammon wrote an excellent tutorial about I2C and the Arduino Wire library: [www.gammon.com.au/i2c](http://www.gammon.com.au/i2c)
