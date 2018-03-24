@@ -50,4 +50,5 @@ There are however some Wire compatible libraries that already put a START condit
 
 ## 4
 **Mistake 4: Clearing the buffer**
+
 After the data is written or read, sometimes the "remaining" data is read with Wire.read() to clear the buffer. That is not needed. The I2C bus uses packets of data, it is not a stream. The Wire.beginTransmission() and Wire.requestFrom() clear the buffers before starting a with a new I2C transaction.
