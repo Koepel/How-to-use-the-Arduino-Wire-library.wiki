@@ -1,4 +1,5 @@
-## Waiting after calling the Wire.requestFrom().
+## 1
+**Waiting after calling the Wire.requestFrom()**.
 The Wire.requestFrom() is blocking. It will wait until the I2C bus transaction has finished.  
 That means that no waiting is needed. If data was received, that data is in a buffer (inside the Wire library) ready to be read with Wire.read().
 
