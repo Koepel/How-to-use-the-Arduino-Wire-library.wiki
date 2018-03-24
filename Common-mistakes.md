@@ -6,13 +6,13 @@ That means that no waiting is needed. If data was received, that data is in a bu
 
 The Wire.requestFrom() was either succesfull or not.
 
-Sometimes the waiting is done with a while loop:
+Sometimes the waiting is done with a while loop:  
 `Wire.requestFrom(0x28, 2);`  
 `while(Wire.available() < 2);   <--- common mistake, don't do this`  
 `x = Wire.read();`  
 `y = Wire.read();`  
 
-Sometimes the waiting is done with a delay or with using millis():
+Sometimes the waiting is done with a delay or with using millis():  
 `Wire.requestFrom(0x28, 2);`  
 `delay(10);   <--- common mistake, don't do this`  
 `x = Wire.read();`  
