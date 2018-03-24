@@ -5,7 +5,7 @@ In some cases it is no problem when there is no check at all for bus errors. For
 The Wire.read() will return -1 when there was no sensor. If that value of -1 causes no problem in the sketch, then no checking is needed.
 
 ## A single check
-A single check if a sensor is connected is often enough. The I2C bus should run without problems though:
+A single check to see if a sensor is connected is often enough. The I2C bus should run without problems though:
 * The wires for SDA and SCL should be short and definitely not side-by-side in a flat ribbon cable.
 * There should be no voltage levels problems of SDA or SCL. A problem with 5V and 3.3V can be fixed with a I2C level shifter.
 * The bus speed should be well below the maximum. The Wire.setClock() can set the bus speed.
