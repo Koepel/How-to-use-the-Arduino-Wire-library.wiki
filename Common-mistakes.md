@@ -1,5 +1,5 @@
 ## 1
-**Waiting after calling the Wire.requestFrom()**
+**Mistake 1: Waiting after calling the Wire.requestFrom()**
 
 The Wire.requestFrom() is blocking. It will wait until the I2C bus transaction has finished.  
 That means that no waiting is needed. If data was received, that data is in a buffer (inside the Wire library) and ready to be read with Wire.read().
@@ -16,7 +16,7 @@ When the sensor is not connected, the Wire.available() will return zero. That `w
 The Wire library can detect a few problems on the I2C bus. If such a problem is detected, the Wire.available() might also return zero, and that `while(Wire.available` code will stop the sketch.
 
 ## 2
-**Using Wire.endTransmission() after a Wire.requestFrom()**
+**Mistake 2: Using Wire.endTransmission() after a Wire.requestFrom()**
 
 The Wire.requestFrom() will do a complete I2C bus transaction with: START, send address, read data, STOP.
 
@@ -30,7 +30,7 @@ Is it bad ? Yes, maybe.
 The Wire.endTransmission() could start a I2C bus transaction and the sensor acknowledges to its address. That extra bus activity takes time. It will probably not disturb the sensor. Since there are a number of Wire compatible libraries, other libraries can do other things.
 
 ## 3
-**Using Wire.beginTransmission() before a Wire.requestFrom()**
+**Mistake 3: Using Wire.beginTransmission() before a Wire.requestFrom()**
 
 The Wire.beginTransmssion() should only be used when writing data. It works together with Wire.endTransmission() but not with Wire.requestFrom().
 
