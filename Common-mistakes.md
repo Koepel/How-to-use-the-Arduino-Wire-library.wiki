@@ -47,3 +47,7 @@ The Wire.beginTransmssion() should only be used when writing data. It works toge
 Is it bad ? No, probably not.  
 The Wire.beginTransmission() clears a few variables to get ready to write to a sensor. That is no problem.  
 There are however some Wire compatible libraries that already put a START condition on the I2C bus. That means that the I2C bus does no longer work according to the I2C specifications.
+
+## 4
+**Mistake 4: Clearing the buffer**
+After the data is written or read, sometimes the "remaining" data is read with Wire.read() to clear the buffer. That is not needed. The I2C bus uses packets of data, it is not a stream. The Wire.beginTransmission() and Wire.requestFrom() clear the buffers before starting a with a new I2C transaction.
