@@ -1,1 +1,1 @@
-Welcome to the How-to-use-the-Arduino-Wire-library wiki!
+This wiki will explain how to use the Arduino Wire library.
