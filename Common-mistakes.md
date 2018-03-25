@@ -27,7 +27,7 @@ The Wire library can detect a few problems on the I2C bus. If such a problem is 
 
 The Wire.requestFrom() will do a complete I2C bus transaction with: START, send address, read data, STOP.
 
-The Wire.endTransmission() has no function in this. It should only be used when writing data and only together with Wire.beginTransmission().
+The Wire.endTransmission() has no part in this. It should only be used when writing data and only together with Wire.beginTransmission().
 
 `Wire.requestFrom(0x40, 1);`  
 `x = Wire.read();`  
