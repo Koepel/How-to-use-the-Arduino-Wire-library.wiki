@@ -34,7 +34,7 @@ The Wire.endTransmission() has no part in this. It should only be used when writ
 `Wire.endTransmission();   <--- common mistake, don't do this`  
 
 Is it bad ? Yes, maybe.  
-The Wire.endTransmission() could start a I2C bus transaction and the sensor acknowledges to its address. That extra bus activity takes time. It will probably not disturb the sensor. Since there are a number of Wire compatible libraries, other libraries can do other things.
+The Wire.endTransmission() could start an extra I2C bus transaction and then the sensor acknowledges to its address. That extra bus activity takes time. It will probably not disturb the sensor. Since there are a number of Wire compatible libraries, other libraries can do other things.
 
 ## 3
 **Mistake 3: Using Wire.beginTransmission() before a Wire.requestFrom()**
