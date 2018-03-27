@@ -18,7 +18,7 @@ Sometimes the waiting is done with a delay or with using millis():
 `x = Wire.read();`  
 `y = Wire.read();`  
 
-Is it bad ? Yes.  
+Is it bad ? Could be bad.  
 When the sensor is not connected, the Wire.available() will return zero. That `while(Wire.available` code will run forever and the sketch will stop.  
 The Wire library can detect a few problems on the I2C bus. If such a problem is detected, the Wire.available() might also return zero, and that `while(Wire.available` code will stop the sketch.
 
