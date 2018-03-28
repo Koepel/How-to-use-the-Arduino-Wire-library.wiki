@@ -15,3 +15,6 @@ This is allowed and will do no harm.
 
 ## Using the size of the data in the onReceive handler to identify which data it is.
 When the Arduino is set as a Slave, the parameter of the onReceive handler tells how many bytes are received. When different kind of data sets are written to the Slave and the data packets have different sizes, then a identifier is not needed and the Slave can use the size to distinguish between the data packets.
+
+## Don't try a Multi-Master I2C bus
+In 2018 the Wire library for the Arduino Uno can detect a bus collision. That error is processed by the Wire.endTransmission() and Wire.requestFrom(). The experienced Arduino users stay away from a Multi-Master I2C bus, because it has many consequences. It is hard to predict when it still works reliable and when there are too many Masters on the bus. Don't be the first one to attempt to make a Multi-Master I2C bus.
