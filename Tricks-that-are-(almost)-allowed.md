@@ -7,4 +7,11 @@ The official Arduino Wire libraries clear the buffer when receiving data. That m
 
 The main concern is the compatibility with other Wire libraries.
 
-In my opinion it is a trick, which is allowed at this moment with the official Arduino Wire libraries. As long as the documentation does not explicitly say that it is allowed, it might be better to avoid it if possible.
+This is allowed at this moment with the official Arduino Wire libraries. However, it is not explicitly mentioned in the documentation that this is supposed to be normal use of the Wire library.
+
+## Writing 32 bytes in the Slave onRequest handler, regardless how many the Master will ask.
+When the Arduino is set as a Slave, it does not know how many bytes the Master wants when the Master does a Wire.requestFrom(). In the onRequest handler in the Slave it is allowed to fill the buffer up to 32 bytes. The Master could request just 1 or 2 bytes and might stop the I2C bus transaction after that.  
+This is allowed and will do no harm.
+
+## Using the size of the data in the onReceive handler to identify which data it is.
+When the Arduino is set as a Slave, the parameter of the onReceive handler tells how many bytes are received. When different kind of data sets are written to the Slave and the data packets have different sizes, then a identifier is not needed and the Slave can use the size to distinguish between the data packets.
