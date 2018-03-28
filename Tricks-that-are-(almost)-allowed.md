@@ -3,7 +3,7 @@ When an Arduino is set as I2C Slave, the interrupt function for receiving data i
 
 This might work, although when new data is received it will replace the old data and in the loop() a mix of old and new data is processed.
 
-The official Arduino Wire libraries clear the buffer when receiving data. That means the old data stays in the buffer can can indeed be used outside the interrupt function.
+The official Arduino Wire libraries clear the buffer when receiving data. That means the old data stays in the buffer and can indeed be used outside the interrupt function.
 
 The main concern is the compatibility with other Wire libraries.
 
