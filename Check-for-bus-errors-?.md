@@ -12,7 +12,7 @@ The I2C bus should run without problems though:
 * The wires for SDA and SCL should be short and definitely not side-by-side in a flat ribbon cable.
 * There should be no voltage levels problems of SDA or SCL. A problem with 5V and 3.3V can be fixed with a I2C level shifter.
 * The bus speed should be well below the maximum. The Wire.setClock() can set the bus speed.
-* The pullup resistors should be not too high and not too low. The I2C bus is specified for a maximum pulldown current of 3 mA. Every Master and every Slave module is allowed to sink more current than 3 mA, but they should be able to sink at least 3 mA to comply with the I2C standard.
+* The pullup resistors should be not too high and not too low. The I2C bus is specified for a maximum pulldown current of 3 mA. Every Master and every Slave device is allowed to sink more current than 3 mA, but they should be able to sink at least 3 mA to comply with the I2C standard.
 
 ## Check everything
 The Wire.endTransmission() returns an error code and the Wire.requestFrom() and Wire.available() return the number of received bytes. Those return values can be checked every time a I2C bus transaction was done.  
