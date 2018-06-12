@@ -18,3 +18,9 @@ When the Arduino is set as a Slave, the parameter of the onReceive handler tells
 
 ## Don't try a Multi-Master I2C bus
 In 2018 the Wire library for the Arduino Uno can detect a bus collision. That error is processed by the Wire.endTransmission() and Wire.requestFrom(). The experienced Arduino users stay away from a Multi-Master I2C bus, because it has many consequences. It is hard to predict when it still works reliable and when there are too many Masters on the bus. Don't be the first one to attempt to make a Multi-Master I2C bus.
+
+## Be careful with I2C level shifters
+I am a big fan of I2C level shifters when 3.3V sensors are connected to 5V Arduino boards. However they are have disadvantages.  
+The normal I2C bus for 100 kHz to 400 kHz has weak signals because the signal is pulled high with pullup resistors. A level shifter to connect a 5V I2C bus to a 3.3V I2C bus makes the signal even weaker. Be careful when using long wires (1 or 2 meters is long for a I2C bus) and also a level shifter.  
+Sometimes a sensor module has onboard I2C level shifters. Do not use another I2C level shifter for those modules, because then the signals gets disturbed too much. The low level has to go through two diodes.  
+If possible, try to use a newer Arduino board with a 3.3V processor to avoid the problems with level shifters.
