@@ -8,7 +8,7 @@ Without external pullup resistors, a delay is probably not needed. The SDA and S
 ## Wire.beginTransmission(), Wire.write(), Wire.endTransmission()
 These three functions work together.  
 The Wire.beginTransmission() and Wire.endTransmission() should never be used on their own.  
-To test if a sensor will acknowledge to its address, a Wire.write() is not needed.  
+To test if a sensor will acknowledge to its address, the Wire.write() in the middle is not needed.  
 The maximum number of bytes that can be written depends on the buffer size (inside the Wire library).  
 Read more about the buffer size: [Buffer size of the Wire library](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/Buffer-size-of-the-Wire-library).
 
