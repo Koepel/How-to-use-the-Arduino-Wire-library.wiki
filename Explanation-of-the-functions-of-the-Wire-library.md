@@ -1,7 +1,7 @@
 ## Wire.begin()
 The Wire.begin() starts the hardware and software.
 
-What about a delay after a Wire.begin() ?
+What about a delay after a Wire.begin() ?  
 A delay is probaby not needed.  
 If there are external pullup resistors, there is no need to add a delay after the Wire.begin(). The SDA and SCL are already high and will stay high.  
 Without external pullup resistors, a delay is probably not needed. The SDA and SCL signals could have noise because they are floating before the Wire.begin(), but the first START condition on the I2C bus is enough. I have not heard of a sensor yet, that could not capture the first START condition after floating bus signals.
