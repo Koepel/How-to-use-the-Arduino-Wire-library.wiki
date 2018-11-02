@@ -1,4 +1,4 @@
-The buffer size of the Wire library depends on which Wire library is used. The maximum number of possible bytes to transmit is mostly the same as the number of bytes that can be received.
+The buffer size of the Wire library depends on which Wire library is used. The maximum number of possible bytes to transmit is often the same as the number of bytes that can be received.
 The I2C bus itself has no limit for the number of bytes. The limit is only by software.
 
 Many libraries which are compatible with most Arduino boards use **32 bytes** for the buffer size. That is the size for an Arduino Uno.
