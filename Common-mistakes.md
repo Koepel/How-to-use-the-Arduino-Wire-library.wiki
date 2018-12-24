@@ -60,3 +60,10 @@ After the data is written or read, sometimes the "remaining" data is read with W
 With a Wire.requestFrom() it is even impossible to receive more data than requested. When a I2C Master is reading data, the Master defines how many bytes will be read. The Slave can try to send less or more, but that will not change the number of bytes that the Master will read.
 
 Is it bad to clear the buffer? No, not at all.
+
+## 5
+**Mistake 5: Using Wire.receive() and Wire.send()**
+
+In 2011 the Arduino IDE got to version 1.0 and one of the many changes was renaming the Wire.receive() to Wire.read() and Wire.send() to Wire.write(). Today, there is still new code written that checks if the version is below 1.0 and then uses the Wire.receive() and Wire.send().
+
+Please stop using those old function names. No one uses an Arduino IDE version below 1.0 anymore. The new code or new library is probably not even compatible with that old Arduino version.
