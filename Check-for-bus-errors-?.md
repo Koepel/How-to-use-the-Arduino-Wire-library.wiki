@@ -22,4 +22,4 @@ When the I2C bus is so bad that errors might happen, it is doubtful that it will
 
 The I2C bus is a serial "bus" after all, so every experienced software engineer might want to have a check every time the bus is used. However, since the Wire library does not handle bus errors very well, I have seen no proof yet that all this extra checking is meaningful.
 
-**My advice:** For you own project at home there is no need to check everything. Keep the code small and simple. If you are a company or if you are creating an extra software layer then go ahead and check everything if you want to.
+**My advice:** For you own project at home there is no need to check everything. Keep the code small and simple. If you are a company or if you are creating an extra software layer then go ahead and check everything if you want to, but keep in mind that it won't do much good.
