@@ -1,14 +1,16 @@
 # How to make a reliable I2C bus (hardware)
 
-These things are important to remember:
+### These things are important to remember:
+
 * Keep a SDA wire away from a SCL wire. The I2C bus can not handle crosstalk between SDA and SCL.
 * Different voltage levels of devices connected to the I2C bus can not be ignored.
-* The I2C bus needs pullup resistors. Keep the sink current (to make the signal low) below 3 mA.
+* The I2C bus needs pullup resistors. The sink current (to make the signal low) should not exceed 3 mA.
 * OLED displays are known for disturbing the I2C bus for others.
 
 ***
 
-There are many misconceptions about the I2C bus:
+### There are many misconceptions about the I2C bus:
+
 1. "_The I2C bus is open-drain so voltage levels have no influence_".  
 The I2C bus is indeed open-drain. However, every processor and sensor has internal ESD protection diodes. A voltage at SDA and SCL that is too high will flow via those ESD diodes to VCC and might lift the voltage of the sensor and damage it.  
 
@@ -29,3 +31,18 @@ A level shifter is not ideal. Most of them use mosfets and make use of the inter
   
 7. "_A Arduino Uno can sink 40 mA, so the I2C bus is much stronger_".  
 A Arduino Uno can sink more than the minimal 3mA. Therefor a stronger I2C bus can be created with a low value of the pullup resistor. However, some manufacturers make sensors that can barely sink 3mA. To be compatible with those sensor, it is better to keep the I2C bus according to the I2C standard.
+
+
+### Calculating the total pullup value
+
+When a number of pullup resistors are used, then they are parallel.  
+For example when there are three resistors: 4k7, 10k and 22k as pullup resistors.  
+The notation for them parallel is: 4k7 // 10k // 22k  
+The calculation for the resulting value is: 1 / ( (1/4700) + (1/10000) + (1/22000) )  
+
+The total pullup value is not important, the sink current is important and should not exceed 3 mA.
+When a I2C level shifter is used, then a device making a signal low has to sink both sides.
+
+### Measuring the total sink current
+
+When an empty sketch is used, with only Wire.begin() in setup(), then the shortcut current from SDA to GND and the shortcut current from SCL to GND can me measured with a multimeter. That is the sink current and should not exceed 3 mA.
