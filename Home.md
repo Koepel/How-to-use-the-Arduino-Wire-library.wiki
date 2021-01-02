@@ -8,5 +8,8 @@ The Arduino Wire library is used for I2C communication. It is often used in the 
 
 ***
 
-
 Nick Gammon wrote an excellent tutorial about I2C and the Arduino Wire library: [www.gammon.com.au/i2c](http://www.gammon.com.au/i2c)
+
+***
+
+How to make a reliable I2C bus.
