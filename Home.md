@@ -12,4 +12,4 @@ Nick Gammon wrote an excellent tutorial about I2C and the Arduino Wire library: 
 
 ***
 
-How to make a reliable I2C bus.
+[How to make a reliable I2C bus](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/How-to-make-a-reliable-I2C-bus).
