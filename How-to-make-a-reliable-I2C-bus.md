@@ -45,6 +45,10 @@ When a I2C level shifter is used, then a device making a signal low has to sink 
 
 ![](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/blob/master/pullup-with-level-shifter.png)
 
+In the example above a number of pullup resistors are shown for the SDA only. The SCL signal has of course the same resistors.  
+The total sink current is: (5/10000) + (5/22000) + (5/10000) + (3.3/4700) + (3.3/50000) + (3.3/10000) = 2.3 mA.  
+Every device, either on the high side or the low side, has to sink the whole 2.3 mA to make a signal low.
+
 ### Measuring the total sink current
 
 When an empty sketch is used, with only Wire.begin() in setup(), then the shortcut current from SDA to GND and the shortcut current from SCL to GND can me measured with a multimeter. That is the sink current and should not exceed 3 mA.
