@@ -1,6 +1,8 @@
 # How to make a reliable I2C bus (hardware)
 
-### These things are important to remember:
+***
+
+### These things are important to remember
 
 * Keep a SDA wire away from a SCL wire. The I2C bus can not handle crosstalk between SDA and SCL.
 * Different voltage levels of devices connected to the I2C bus can not be ignored.
@@ -9,7 +11,15 @@
 
 ***
 
-### There are many misconceptions about the I2C bus:
+### Make it easy for yourself
+
+1. Use a 3.3V Arduino board.  
+Most sensors are 3.3V. Connecting a 3.3V to a 3.3V Arduino board works best. Many things on this page are about problems when using a 5V Arduino board with a 3.3V sensor. You can avoid all those problems with a 3.3V Arduino board.  
+  
+2. Use short wires and keep SDA away from SCL.  
+On the forum we say sometimes that 50 cm is the maximum length for the I2C bus. However, when SDA and SCL are next to each other in a flat ribbon cable, then 50 cm might already be too much. When SDA is not near the SCL wire, and there are no level shifters, and all the voltage levels match, and the pullup is just right, then the length can be a few meters or more.  
+  
+### There are many misconceptions about the I2C bus
 
 1. "_The I2C bus is open-drain so voltage levels have no influence_".  
 The I2C bus is indeed open-drain. However, every processor and sensor has internal ESD protection diodes. A voltage at SDA and SCL that is too high will flow via those ESD diodes to VCC and might lift the voltage of the sensor and damage it.  
