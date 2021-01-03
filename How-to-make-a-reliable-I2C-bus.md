@@ -43,6 +43,8 @@ The calculation for the resulting value is: 1 / ( (1/4700) + (1/10000) + (1/2200
 The total pullup value is not important, the sink current is important and should not exceed 3 mA.
 When a I2C level shifter is used, then a device making a signal low has to sink both sides.
 
+![](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/blob/master/pullup-with-level-shifter.png)
+
 ### Measuring the total sink current
 
 When an empty sketch is used, with only Wire.begin() in setup(), then the shortcut current from SDA to GND and the shortcut current from SCL to GND can me measured with a multimeter. That is the sink current and should not exceed 3 mA.
