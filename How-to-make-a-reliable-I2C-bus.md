@@ -8,6 +8,7 @@
 * Different voltage levels of devices connected to the I2C bus can not be ignored.
 * The I2C bus needs pullup resistors. The sink current (to make the signal low) should not exceed 3 mA.
 * OLED displays are known for disturbing the I2C bus for others.
+* When adding a motor or relais or many leds to your project, then the ground currents can disturb the I2C bus.
 
 ***
 
