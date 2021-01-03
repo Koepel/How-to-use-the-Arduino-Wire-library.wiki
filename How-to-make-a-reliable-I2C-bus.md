@@ -38,12 +38,12 @@ A Arduino Uno can sink more than the minimal 3mA. Therefor a stronger I2C bus ca
 When a number of pullup resistors are used, then they are parallel.  
 For example when there are three resistors: 4k7, 10k and 22k as pullup resistors.  
 The notation for them parallel is: 4k7 // 10k // 22k  
-The calculation for the resulting value is: 1 / ( (1/4700) + (1/10000) + (1/22000) )  
+The calculation for the resulting resistor value is: 1 / ( (1/4700) + (1/10000) + (1/22000) ) = 2971 Ω
 
 The total pullup value is not important, the sink current is important and should not exceed 3 mA.
 When a I2C level shifter is used, then a device making a signal low has to sink both sides.
 
-![](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/blob/master/pullup-with-level-shifter.png)
+![Schematic with level shifter and pullup resistors.](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/blob/master/images/pullup-with-level-shifter.png)
 
 In the example above a number of pullup resistors are shown for the SDA only. The SCL signal has of course the same resistors.  
 The total sink current is: (5/10000) + (5/22000) + (5/10000) + (3.3/4700) + (3.3/50000) + (3.3/10000) = 2.3 mA.  
