@@ -33,6 +33,7 @@ The I2C bus was designed to be used on the same pcb board. The I2C bus is not me
   
 4. "_The I2C bus is a bus, so it is ideal to communicate between two Arduino boards or between an Arduino board and a Raspberry Pi_".  
 The I2C bus can be used to retrieve small packages of data from a sensor. When the I2C bus is used between two Arduino board (or with a Raspberry Pi) then the Arduino has to be set in Slave mode. That requires knowledge about writing clean code and how to use minimal code in interrupt routines. It is possible but there are a lot of bad examples. It is easier to use a Serial/UART communication between two Arduino boards. When a Raspberry Pi is used, then the Arduino can be connected to the USB bus and Serial communication over the USB bus can be used.  
+When a Arduino is used as a I2C Slave, then using libraries that turn off interrupts should be avoided. Those libraries are: DHT libraries, OneWire/DallasTemperature, Neopixel and FastLED libraries, and more.    
   
 5. "_My I2C bus works, so my pullup resistors are okay_".  
 The maximum sink current for the standard I2C bus (100 kHz to 400 kHz) should not exceed 3mA. However, when the sink current is very small then the I2C bus has a higher impedance and electrical noise can more easy disturb the signal. It is best to calculate the sink current. I prefer a value between 1mA and 3mA.  
