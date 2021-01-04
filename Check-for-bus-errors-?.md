@@ -14,6 +14,8 @@ The I2C bus should run without problems though:
 * The bus speed should be well below the maximum. The Wire.setClock() can set the bus speed.
 * The pullup resistors should be not too high and not too low. The I2C bus is specified for a maximum pulldown current of 3 mA. Every Master and every Slave device is allowed to sink more current than 3 mA, but they should be able to sink at least 3 mA to comply with the I2C standard.
 
+Read more about the hardware aspects on the page: [How to make a reliable I2C bus](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/How-to-make-a-reliable-I2C-bus).
+
 ## Check everything
 The Wire.endTransmission() returns an error code and the Wire.requestFrom() and Wire.available() return the number of received bytes. Those return values can be checked every time a I2C bus transaction was done.  
 
