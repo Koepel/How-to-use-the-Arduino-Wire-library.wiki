@@ -28,6 +28,7 @@ A Arduino Uno or Mega or Leonardo needs 3.5V to accept it as a high level for th
 
 2. "_The I2C bus has two wires_".  
 The I2C bus has three wires: SDA, SCL, GND.  
+Without the GND, there is no I2C bus.  
   
 3. "_The I2C bus is a bus, so it can go through a cable_".  
 The I2C bus was designed to be used on the same pcb board. The I2C bus is not meant to go through a cable. If wires or a short cable is used, then keep SDA away from SCL. The I2C bus can not handle crosstalk between SDA and SCL.  
