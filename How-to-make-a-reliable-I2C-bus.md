@@ -46,7 +46,12 @@ A level shifter is not ideal. Most of them use mosfets and make use of the inter
   
 7. "_A Arduino Uno can sink 40 mA, so the I2C bus is much stronger_".  
 A Arduino Uno can sink more than the minimal 3mA. Therefor a stronger I2C bus can be created with a low value of the pullup resistor. However, some manufacturers make sensors that can barely sink 3mA. To be compatible with those sensor, it is better to keep the I2C bus according to the I2C standard.
-
+  
+8. "_I read that the I2C bus allows multiple Masters_".  
+The I2C standard allows that multiple Masters can be used. The hardware inside the microcontrollers and processors can detect a bus collision. The Arduino Wire library does use that information from the hardware. However, the consequences go much further and I have not seen a serious multi-Master bus implementation yet.  
+Every advanced Arduino-user stays away from a multi-Master bus.  
+For now, a multi-Master I2C bus is a fairy tale.
+  
 
 ### Calculating the total pullup value
 
