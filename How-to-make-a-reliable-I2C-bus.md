@@ -61,13 +61,16 @@ The notation for them parallel is: 4k7 // 10k // 22k
 The calculation for the resulting resistor value is: 1 / ( (1/4700) + (1/10000) + (1/22000) ) = 2971 Ω
 
 The total pullup value is not important, the sink current is important and should not exceed 3 mA.
-When a I2C level shifter is used, then a device making a signal low has to sink both sides.
+Many simple I2C level shifters use mosfets that connect the high voltage side with the low voltage side.
+When such a level shifter is used, then a device making a signal low has to sink both sides.
 
 ![Schematic with level shifter and pullup resistors.](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/blob/master/images/pullup-with-level-shifter.png)
 
 In the example above a number of pullup resistors are shown for the SDA only. The SCL signal has of course the same resistors.  
 The total sink current is: (5/10000) + (5/22000) + (5/10000) + (3.3/4700) + (3.3/50000) + (3.3/10000) = 2.3 mA.  
 Every device, either on the high side or the low side, has to sink the whole 2.3 mA to make a signal low.
+
+There are chips for level shifting that amplify the signals in both directions without connecting both sides. Those chips create separate I2C buses, and each I2C bus should have its own pullup resistors and has its own sink current.
 
 ### Measuring the total sink current
 
