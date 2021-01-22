@@ -4,9 +4,9 @@
 
 ### These things are important to remember
 
-* Keep a SDA wire away from a SCL wire. The I2C bus can not handle crosstalk between SDA and SCL.
 * Different voltage levels of devices connected to the I2C bus can not be ignored.
 * The I2C bus needs pullup resistors. The sink current (to make the signal low) should not exceed 3 mA.
+* Keep a SDA wire away from a SCL wire. The I2C bus can not handle crosstalk between SDA and SCL.
 * OLED displays are known for disturbing the I2C bus for others.
 * When adding a motor or relais or many leds to your project, then the ground currents can disturb the I2C bus.
 
@@ -88,3 +88,6 @@ void loop()
 }
 ```
 
+### A reminder
+
+The first thing that I wrote on top of this page is that it can not be ignored when devices with different voltage levels are connected to the same I2C bus.
