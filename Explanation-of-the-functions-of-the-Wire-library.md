@@ -19,7 +19,7 @@ Read more about the buffer size: [Buffer size of the Wire library](https://githu
 | ------------- | ------------- | ------------- | ------------- |
 | Wire.beginTransmission() | 1. The I2C address. | - | - |
 | Wire.write() | 1. A byte or a zero-terminated string or a pointer. <br>2. The number of bytes when the first parameter is a pointer. | - | The return value tells if the data fits in the buffer. That is not used. If the buffer size is unknown, then Wire.availableForWrite() tells how large the buffer is. |
-| Wire.endTransmission() | 1. false for a repeated start. | An error code, 0 is no error. | The parameter is for the STOP condition. When there is no STOP, then the next START will be a repeated start. |
+| Wire.endTransmission() | 1. false for a repeated start. | An error code, 0 is no error. | The parameter is for the STOP condition. When the parameter is false then there is no STOP and the next START will be a repeated start. |
 
 ## Read data: Wire.requestFrom()
 This function reads data from a sensor.
@@ -30,6 +30,6 @@ Checking for errors might not be needed, see the [Check for bus errors ?](https:
 
 | Function  | Parameters | Return value | notes |
 | ------------- | ------------- | ------------- | ------------- |
-| Wire.requestFrom() | 1. The I2C address <br>2. The number of requested bytes. | The number of received bytes. | There is a third parameter, but that is not used in a single-Master bus. |
+| Wire.requestFrom() | 1. The I2C address <br>2. The number of requested bytes. | The number of received bytes. | There is a third parameter, but that is not used. |
 | Wire.available() | - | The number of bytes that are still in a buffer. | - |
 | Wire.read() | - | 8-bit data as part of a integer. | The integer makes it possible to return -1 when there was no data |
