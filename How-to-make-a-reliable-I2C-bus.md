@@ -52,7 +52,7 @@ The I2C standard allows that multiple Masters can be used. The hardware inside t
 Every advanced Arduino-user stays away from a multi-Master bus.  
 For now, a multi-Master I2C bus with Arduino boards is a fairy tale.
   
-9. "_The I2C bus is a standard, so the I2C bus of the Arduino Uno and the I2C bus of a MKR board or other processor are all the same standard_".
+9. "_The I2C bus is a standard, so the I2C bus of the Arduino Uno and the I2C bus of a MKR board or other processor are all the same standard_".  
 Not even close. The Arduino Uno and other basic Arduino boards have an extra. They have a filter for incoming signals and a slew rate limiter for outgoing signals and a large sink current. Newer Arduino boards have a processor that just uses digital pins. Sometimes resistors of 100 Ω are put in the signal lines to limit the slew rate.
   
 
