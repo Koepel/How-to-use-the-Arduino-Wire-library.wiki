@@ -32,4 +32,4 @@ Checking for errors might not be needed, see the [Check for bus errors ?](https:
 | ------------- | ------------- | ------------- | ------------- |
 | Wire.requestFrom() | 1. The I2C address <br>2. The number of requested bytes. | The number of received bytes. | There is a third parameter, but that is not used in a single-Master bus. |
 | Wire.available() | - | The number of bytes that are still in a buffer. | - |
-| Wire.read() | - | 8-bit data as a integer. | The integer makes it possible to return -1 when there was no data |
+| Wire.read() | - | 8-bit data as part of a integer. | The integer makes it possible to return -1 when there was no data |
