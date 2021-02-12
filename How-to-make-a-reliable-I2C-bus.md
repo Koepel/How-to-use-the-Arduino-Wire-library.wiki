@@ -8,7 +8,7 @@
 * The I2C bus needs pullup resistors. The sink current (to make the signal low) should not exceed 3 mA.
 * Keep a SDA wire away from a SCL wire. The I2C bus can not handle crosstalk between SDA and SCL.
 * OLED displays are known for disturbing the I2C bus for others.
-* When adding a motor or relais or many leds to your project, then the ground currents can disturb the I2C bus.
+* When adding a motor or relays or many leds to your project, then the ground currents can disturb the I2C bus.
 
 ***
 
