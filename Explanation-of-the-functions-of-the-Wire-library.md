@@ -8,6 +8,8 @@ A delay after Wire.begin() is probaby not needed. There are often external pullu
 | ------------- | ------------- | ------------- | ------------- |
 | Wire.begin() | 1. The own I2C Slave address. | - | The parameter is only used when the Arduino is set in Slave mode. Some boards also set the pins for SDA and SCL. |
 
+***
+
 ## Write data: Wire.beginTransmission(), Wire.write(), Wire.endTransmission()
 These three functions work together.  
 The Wire.beginTransmission() and Wire.endTransmission() should never be used on their own.  
@@ -20,6 +22,8 @@ Read more about the buffer size: [Buffer size of the Wire library](https://githu
 | Wire.beginTransmission() | 1. The I2C address. | - | - |
 | Wire.write() | 1. A byte or a zero-terminated string or a pointer. <br>2. The number of bytes when the first parameter is a pointer. | - | The return value tells if the data fits in the buffer. That is not used. If the buffer size is unknown, then Wire.availableForWrite() tells how large the buffer is. |
 | Wire.endTransmission() | 1. false for a repeated start. | An error code, 0 is no error. | The parameter is for the STOP condition. When the parameter is false then there is no STOP and the next START will be a repeated start. |
+
+***
 
 ## Read data: Wire.requestFrom()
 This function reads data from a sensor.
