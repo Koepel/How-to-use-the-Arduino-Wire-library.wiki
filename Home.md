@@ -1,4 +1,4 @@
-The Arduino Wire library is used for I2C communication. It is often used in the wrong way. This wiki will explain how to use it.
+The Arduino Wire library is used for I2C communication. These pages will explain how to use it:
 
 * [Common mistakes](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/Common-mistakes)
 * [Explanation of the functions of the Wire library](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/Explanation-of-the-functions-of-the-Wire-library)
@@ -8,7 +8,10 @@ The Arduino Wire library is used for I2C communication. It is often used in the 
 
 ***
 
-[How to make a reliable I2C bus](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/How-to-make-a-reliable-I2C-bus).
+Hardware related:
+
+* [How to make a reliable I2C bus](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/How-to-make-a-reliable-I2C-bus).
+* [How to unlock a stuck I2C bus](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/How-to-unlock-a-stuck-I2C-bus).
 
 ***
 
