@@ -1,7 +1,5 @@
 # How to unlock a stuck I2C bus
 
-***
-
 ### Introduction
 
 The I2C bus is stuck when a device is in erroneous mode and keeps the SDA or SCL low.  
