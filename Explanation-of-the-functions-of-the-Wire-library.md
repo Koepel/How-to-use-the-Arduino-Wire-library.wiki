@@ -2,7 +2,9 @@
 The Wire.begin() starts the hardware and software.
 
 What about a delay after a Wire.begin() ?  
-A delay after Wire.begin() is probaby not needed. There are often external pullup resistors that keep the SDA and SCL signals high. Even without external pullup resistors there is probably no delay needed. I have not heard of a sensor yet, that could not capture the first START condition after floating bus signals.  
+A delay after Wire.begin() is probaby not needed. There are often external pullup resistors that keep the SDA and SCL signals high. Even without external pullup resistors there is probably no delay needed. The I2C devices will recognize the first START condition.
+
+It is possible (but very rare) that when the Arduino board uses the I2C bus a lot and resets a lot, that a I2C device could be in a erroneous state and causes the I2C bus to be stuck. In some situations it might be possible to [unlock a stuck I2C bus](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/How-to-unlock-a-stuck-I2C-bus) before calling Wire.begin().
 
 | Function  | Parameters | Return value | notes |
 | ------------- | ------------- | ------------- | ------------- |
