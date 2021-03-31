@@ -76,6 +76,8 @@ Every device, either on the high side or the low side, has to sink the whole 2.3
 
 There are chips for level shifting that amplify the signals in both directions without connecting both sides. Those chips create separate I2C buses, and each I2C bus should have its own pullup resistors and has its own sink current.
 
+**Fun fact:** The signals of the I2C bus can be improved when a constant pullup current is used instead of pullup resistors. A current mirror with transistors or mosfsets is a simple circuit to make a constant current.
+
 ### Measuring the total sink current
 
 When an empty sketch is used, with only Wire.begin() in setup(), then the shortcut current from SDA to GND and the shortcut current from SCL to GND can me measured with a multimeter. That is the sink current and should not exceed 3 mA.
