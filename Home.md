@@ -4,6 +4,7 @@ The Arduino Wire library is used for I2C communication. These pages will explain
 * [Explanation of the functions of the Wire library](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/Explanation-of-the-functions-of-the-Wire-library)
 * [Check for bus errors ?](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/Check-for-bus-errors-%3F)
 * [Buffer size of the Wire library](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/Buffer-size-of-the-Wire-library)
+* [Arduino in Slave mode](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/Arduino-in-Slave-mode)
 * [Tricks that are (almost) allowed](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/Tricks-that-are-(almost)-allowed)
 
 ***
