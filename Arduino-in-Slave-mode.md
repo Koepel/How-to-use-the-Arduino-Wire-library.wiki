@@ -97,7 +97,7 @@ It is better to stay out of trouble and have only one Master on the I2C bus.
 
 ***
 
-## Simulate a device or act as Man in the middle
+## Emulate a device or act as Man in the middle
 
-When an Arduino is set in Slave mode, it could simulate a sensor or a EEPROM. It would even be possible to insert an Arduino board between a Master and a Slave and be a man-in-the-middle.
+When an Arduino is set in Slave mode, it could emulate a sensor or a EEPROM. It would even be possible to insert an Arduino board between a Master and a Slave and be a man-in-the-middle.
 In almost all cases this will not work. The existing Master must allow clock pulse stretching and there can be timing issues or many other problems.
