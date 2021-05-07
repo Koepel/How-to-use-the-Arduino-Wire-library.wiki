@@ -76,7 +76,7 @@ The requestEvent() function is called from a interrupt routine, therefor it shou
 While the requestEvent() function runs, the Slave keeps the SCL line low to put the Master on hold. That is called: clock pulse stretching.
 
 The Master calls Wire.requestFrom() to request a certain amount of bytes. The Slave can return a number of bytes, but that does not have to be the same amount. It can be more or less than requested. The Master can not even tell if it did receive the right amount of bytes. That is the result of the I2C protocol.
-The return value of Wire.requestFrom() is not the number of bytes that the Slave had sent. The number is zero when there was a bus error.
+The return value of Wire.requestFrom() is not the number of bytes that the Slave has sent. The number is zero when there was a bus error.
 
 I prefer to check if everything was okay, and then read all the data. The Master still does not know that the Slave has sent the right amount of bytes.
 ```
