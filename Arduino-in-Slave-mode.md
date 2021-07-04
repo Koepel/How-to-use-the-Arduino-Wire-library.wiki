@@ -89,7 +89,7 @@ if( n == number_of_bytes)
 
 ***
 
-## A Slave can be a Master as well.
+## A Slave can be a Master as well
 
 When a Arduino board is set in Slave mode, it can be a Master as well. All the functions for the Master can be used.
 However, two Masters on the I2C bus is bound to go wrong.
@@ -97,7 +97,7 @@ It is better to stay out of trouble and have only one Master on the I2C bus.
 
 ***
 
-## Give the Slave "time to breathe".
+## Give the Slave "time to breathe"
 
 It is demanding when a basic 16MHz Arduino board is set as a I2C Slave. Even if the bus speed is only 100kHz and the onRequest and onReceive handlers are short and fast. When the Master continuously pounds the Slave with I2C sessions, then the code in the Slave Arduino will not run properly anymore. A delay of a few milliseconds between the I2C sessions is enough for the Slave to keep up.
 
