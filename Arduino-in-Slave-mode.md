@@ -97,6 +97,12 @@ It is better to stay out of trouble and have only one Master on the I2C bus.
 
 ***
 
+## Give the Slave "time to breathe".
+
+It is demanding when a basic 16MHz Arduino board is set as a I2C Slave. Even if the bus speed is only 100kHz and the onRequest and onReceive handlers are short and fast. When the Master continuously pounds the Slave with I2C sessions, then the code in the Slave Arduino will not run properly anymore. A delay of a few milliseconds between the I2C sessions is enough for the Slave to keep up.
+
+***
+
 ## Emulate a device or act as Man in the middle
 
 When an Arduino is set in Slave mode, it could emulate a sensor or a EEPROM. It would even be possible to insert an Arduino board between a Master and a Slave and be a man-in-the-middle.
