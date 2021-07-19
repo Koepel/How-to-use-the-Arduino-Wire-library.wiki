@@ -90,6 +90,12 @@ if( n == number_of_bytes)
 
 ***
 
+## Interfering libraries
+
+The Arduino as a I2C Slave should respond as fast as possible. There are however libraries that turn off the interrupts for some time (Neopixel, FastLED, DHT, OneWire, and more) or use interrupts intensively themself (SoftwareSerial, VirtualWire, RadioHead in RH_ASK mode, and more). That will cause a problem if the there is a lot I2C communication.
+
+***
+
 ## A Slave can be a Master as well
 
 When a Arduino board is set in Slave mode, it can be a Master as well. All the functions for the Master can be used.
