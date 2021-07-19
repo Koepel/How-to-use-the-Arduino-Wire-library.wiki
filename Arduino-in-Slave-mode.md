@@ -67,6 +67,7 @@ void setup()
 
 void requestEvent()
 {
+  byte data = 0x55;
   Wire.write( data);
 }
 ```
