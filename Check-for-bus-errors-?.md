@@ -12,7 +12,7 @@ The I2C bus should run without problems though:
 * The wires for SDA and SCL should be short and definitely not side-by-side in a flat ribbon cable.
 * There should be no voltage levels problems of SDA or SCL. A problem with 5V and 3.3V can be fixed with a I2C level shifter.
 * The bus speed should be well below the maximum. The Wire.setClock() can set the bus speed.
-* The pullup resistors should be not too high and not too low. The I2C bus is specified for a maximum pulldown current of 3 mA. Every Master and every Slave device is allowed to sink more current than 3 mA, but they should be able to sink at least 3 mA to comply with the I2C standard.
+* The pullup resistors should be not too high and not too low. The I2C bus is specified for a maximum pulldown current of 3 mA. Every Controller and every Target device is allowed to sink more current than 3 mA, but they should be able to sink at least 3 mA to comply with the I2C standard.
 
 Read more about the hardware aspects on the page: [How to make a reliable I2C bus](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/How-to-make-a-reliable-I2C-bus).
 
