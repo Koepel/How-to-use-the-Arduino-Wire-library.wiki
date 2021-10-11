@@ -5,7 +5,7 @@ The Arduino Wire library is used for I2C communication. These pages will explain
 * [Check for bus errors ?](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/Check-for-bus-errors-%3F)
 * [Adding a checksum (is almost useless)](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/Adding-a-checksum-(is-almost-useless))
 * [Buffer size of the Wire library](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/Buffer-size-of-the-Wire-library)
-* [Arduino in Slave mode](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/Arduino-in-Slave-mode)
+* [Arduino in Target mode](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/Arduino-in-Target-mode)
 * [Tricks that are (almost) allowed](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/Tricks-that-are-(almost)-allowed)
 
 ***
@@ -21,7 +21,6 @@ Nick Gammon wrote an excellent tutorial about I2C and the Arduino Wire library: 
 
 ***
 
-Master/Slave or Controller/Peripheral ?  
-The I2C bus was created by Philips and that part of the company became NXP. I will follow NXP for the naming. As far as I know they use Master/Slave. It is just a name for something technical. Anything is okay as long as everyone understands it.
+The I2C bus was created by Philips and that part of the company became NXP. In 2021 NXP changed the names for I2C devices to "Controller" and "Target". The "Controller" controls the I2C bus and generates the clock signal. The "Target" is for example a sensor.
 
 ***
