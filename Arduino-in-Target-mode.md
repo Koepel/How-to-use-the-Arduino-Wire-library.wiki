@@ -1,23 +1,23 @@
-Not all Arduino boards support the I2C Slave mode.
-The Arduino boards and compatible boards that support the I2C Slave mode might have issues. Not every combination of Master and Slave might work.
+Not all Arduino boards support the I2C Target mode.
+The Arduino boards and compatible boards that support the I2C Target mode might have issues. Not every combination of Controller and Target might work.
 
 The I2C bus is not the best bus to transfer data between processors. Serial/UART communication is easier and often better.
 
-In Slave mode the Arduino board can receive data or respond to a request.
+In Target mode the Arduino board can receive data or respond to a request.
 
 ## Receive data
 
-If the Master sends data:
+If the Controller sends data:
 ```
-Wire.beginTransmission( i2c_slave_address);
+Wire.beginTransmission( i2c_target_address);
 Wire.write( data);
 Wire.endTransmission();
 ```
-then Slave can receive that data with the 'onReceive' handler.
+then the Target can receive that data with the 'onReceive' handler.
 ```
 void setup()
 {
-  Wire.begin( i2c_slave_address);
+  Wire.begin( i2c_target_address);
   Wire.onReceive( receiveEvent);
 }
 
@@ -32,7 +32,7 @@ The receiveEvent() function is called from a interrupt routine, therefor it shou
 Since the I2C bus uses packages of data, the code is easier when the packages have a fixed length, for example a 'struct'. In the receiveEvent() function a check can be done if the right amount of data was received.
 
 ```
-// Suppose the Master has send 4 bytes
+// Suppose the Controller has send 4 bytes
 void receiveEvent(int howMany)
 {
   byte data[4];
@@ -53,15 +53,15 @@ To keep the receiveEvent() function as short as possible, the received data is o
 
 ## Respond to a request
 
-If the Master requests data:
+If the Controller requests data:
 ```
-Wire.requestFrom( i2c_slave_address, number_of_bytes);
+Wire.requestFrom( i2c_target_address, number_of_bytes);
 ```
-then the Slave runs the 'onRequest' handler.
+then the Target runs the 'onRequest' handler.
 ```
 void setup()
 {
-  Wire.begin( i2c_slave_address);
+  Wire.begin( i2c_target_address);
   Wire.onRequest( requestEvent);
 }
 
@@ -74,14 +74,14 @@ void requestEvent()
 
 The requestEvent() function is called from a interrupt routine, therefor it should be as short and as fast as possible.
 
-While the requestEvent() function runs, the Slave keeps the SCL line low to put the Master on hold. That is called: clock pulse stretching.
+While the requestEvent() function runs, the Target keeps the SCL line low to put the Controller on hold. That is called: clock pulse stretching.
 
-The Master calls Wire.requestFrom() to request a certain amount of bytes. The Slave can return a number of bytes, but that does not have to be the same amount. It can be more or less than requested. The Master can not even tell if it did receive the right amount of bytes. That is the result of the I2C protocol.
-The return value of Wire.requestFrom() is not the number of bytes that the Slave has sent. The number is zero when there was a bus error.
+The Controller calls Wire.requestFrom() to request a certain amount of bytes. The Target can return a number of bytes, but that does not have to be the same amount. It can be more or less than requested. The Controller can not even tell if it did receive the right amount of bytes. That is the result of the I2C protocol.
+The return value of Wire.requestFrom() is not the number of bytes that the Target has sent. The number is zero when there was a bus error.
 
-I prefer to check if everything was okay, and then read all the data. The Master still does not know that the Slave has sent the right amount of bytes.
+I prefer to check if everything was okay, and then read all the data. The Controller still does not know that the Target has sent the right amount of bytes.
 ```
-int n = Wire.requestFrom( i2c_slave_address, number_of_bytes);
+int n = Wire.requestFrom( i2c_target_address, number_of_bytes);
 if( n == number_of_bytes)
 {
   // read the bytes
@@ -92,25 +92,25 @@ if( n == number_of_bytes)
 
 ## Interfering libraries
 
-The Arduino as a I2C Slave should respond as fast as possible. There are however libraries that turn off the interrupts for some time (Neopixel, FastLED, DHT, OneWire, and more) or use interrupts intensively themself (SoftwareSerial, VirtualWire, RadioHead in RH_ASK mode, and more). That will cause a problem if the there is a lot I2C communication.
+The Arduino as a I2C Target should respond as fast as possible. There are however libraries that turn off the interrupts for some time (Neopixel, FastLED, DHT, OneWire, and more) or use interrupts intensively themself (SoftwareSerial, VirtualWire, RadioHead in RH_ASK mode, and more). That will cause a problem if the there is a lot I2C communication.
 
 ***
 
-## A Slave can be a Master as well
+## A Target can be a Controller as well
 
-When a Arduino board is set in Slave mode, it can be a Master as well. All the functions for the Master can be used.
-However, two Masters on the I2C bus is bound to go wrong.
-It is better to stay out of trouble and have only one Master on the I2C bus.
-
-***
-
-## Give the Slave "time to breathe"
-
-It is demanding when a basic 16MHz Arduino board is set as a I2C Slave. Even if the bus speed is only 100kHz and the onRequest and onReceive handlers are short and fast. When the Master continuously pounds the Slave with I2C sessions, then the code in the Slave Arduino will not run properly anymore. A delay of a few milliseconds between the I2C sessions is enough for the Slave to keep up.
+When a Arduino board is set in Target mode, it can be a Controller as well. All the functions for the Controller can be used.
+However, two Controllers on the I2C bus is bound to go wrong.
+It is better to stay out of trouble and have only one Controller on the I2C bus.
 
 ***
 
-## Emulate a device or act as Man in the middle
+## Give the Target "time to breathe"
 
-When an Arduino is set in Slave mode, it could emulate a sensor or a EEPROM. It would even be possible to insert an Arduino board between a Master and a Slave and be a man-in-the-middle.
-In almost all cases this will not work. The existing Master must allow clock pulse stretching and there can be timing issues or many other problems.
+It is demanding when a basic 16MHz Arduino board is set as a I2C Target. Even if the bus speed is only 100kHz and the onRequest and onReceive handlers are short and fast. When the Controller continuously pounds the Target with I2C sessions, then the code in the Target Arduino will not run properly anymore. A delay of a few milliseconds between the I2C sessions is enough for the Target to keep up.
+
+***
+
+## Emulate a device or act as a Person in the Middle
+
+When an Arduino is set in Target mode, it could emulate a sensor or a EEPROM. It would even be possible to insert an Arduino board between a Controller and a Target and be a person-in-the-middle.
+In almost all cases this will not work. The existing Controller must allow clock pulse stretching and there can be timing issues or many other problems.
