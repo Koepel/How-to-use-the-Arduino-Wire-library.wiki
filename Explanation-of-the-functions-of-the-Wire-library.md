@@ -9,7 +9,7 @@ It is possible (but very rare) that when the Arduino board uses the I2C bus a lo
 
 | Function  | Parameters | Return value | notes |
 | ------------- | ------------- | ------------- | ------------- |
-| Wire.begin() | 1. The own I2C Slave address. | - | The parameter is only used when the Arduino is set in Slave mode. Some boards also set the pins for SDA and SCL. |
+| Wire.begin() | 1. The own I2C Target address. | - | The parameter is only used when the Arduino is set in Target mode. Some boards also set the pins for SDA and SCL. |
 
 ***
 
