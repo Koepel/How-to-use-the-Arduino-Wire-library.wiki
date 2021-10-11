@@ -57,7 +57,7 @@ There are however some Wire compatible libraries that already put a START condit
 
 After the data is written or read, sometimes the "remaining" data is read with Wire.read() to clear the buffer. That is not needed. The I2C bus uses packets of data, it is not a stream. The Wire.beginTransmission() and Wire.requestFrom() clear the buffers before starting a with a new I2C transaction.
 
-With a Wire.requestFrom() it is even impossible to receive more data than requested. When a I2C Master is reading data, the Master defines how many bytes will be read. The Slave can try to send less or more, but that will not change the number of bytes that the Master will read.
+With a Wire.requestFrom() it is even impossible to receive more data than requested. When a I2C Controller is reading data, the Controller defines how many bytes will be read. The Target can try to send less or more, but that will not change the number of bytes that the Controller will read.
 
 Is it bad to clear the buffer? No, not at all.
 
