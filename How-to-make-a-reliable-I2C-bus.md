@@ -35,8 +35,8 @@ Without the GND, there is no I2C bus.
 The I2C bus was designed to be used on the same pcb board. The I2C bus is not meant to go through a cable. If wires or a short cable is used, then keep SDA away from SCL. The I2C bus can not handle crosstalk between SDA and SCL.  
   
 4. "_The I2C bus is a bus, so it is ideal to communicate between two Arduino boards or between an Arduino board and a Raspberry Pi_".  
-The I2C bus can be used to retrieve small packages of data from a sensor. When the I2C bus is used between two Arduino board (or with a Raspberry Pi) then the Arduino has to be set in Slave mode. That requires knowledge about writing clean code and how to use minimal code in interrupt routines. It is possible but there are a lot of bad examples. It is easier to use a Serial/UART communication between two Arduino boards. When a Raspberry Pi is used, then the Arduino can be connected to the USB bus and Serial communication over the USB bus can be used.  
-When a Arduino is used as a I2C Slave, then using libraries that turn off interrupts should be avoided. Those libraries are: DHT libraries, OneWire/DallasTemperature, Neopixel and FastLED libraries, and more.  
+The I2C bus can be used to retrieve small packages of data from a sensor. When the I2C bus is used between two Arduino board (or with a Raspberry Pi) then the Arduino has to be set in Target mode. That requires knowledge about writing clean code and how to use minimal code in interrupt routines. It is possible but there are a lot of bad examples. It is easier to use a Serial/UART communication between two Arduino boards. When a Raspberry Pi is used, then the Arduino can be connected to the USB bus and Serial communication over the USB bus can be used.  
+When a Arduino is used as a I2C Target, then using libraries that turn off interrupts should be avoided. Those libraries are: DHT libraries, OneWire/DallasTemperature, Neopixel and FastLED libraries, and more.  
 A Raspberry Pi is a 3.3V device, if that is connected to a 5V Arduino then the I2C bus has a voltage mismatch. The pins of the Raspberry Pi are also not 5V tolerant.  
   
 5. "_My I2C bus works, so my pullup resistors are okay_".  
@@ -48,10 +48,10 @@ A level shifter is not ideal. Most of them use mosfets and make use of the inter
 7. "_A Arduino Uno can sink 40 mA, so the I2C bus is much stronger_".  
 A Arduino Uno can sink more than the minimal 3mA. Therefor a stronger I2C bus can be created with a low value of the pullup resistor. However, some manufacturers make sensors that can barely sink 3mA. To be compatible with those sensor, it is better to keep the I2C bus according to the I2C standard.
   
-8. "_I read that the I2C bus allows multiple Masters_".  
-The I2C standard allows that multiple Masters can be used. The hardware inside the microcontrollers and processors can detect a bus collision. The Arduino Wire library does use that information from the hardware. However, the consequences go much further and I have not seen a serious multi-Master bus implementation yet.  
-Every advanced Arduino-user stays away from a multi-Master bus.  
-For now, a multi-Master I2C bus with Arduino boards is a fairy tale.
+8. "_I read that the I2C bus allows multiple Controllers_".  
+The I2C standard allows that multiple Controllers can be used. The hardware inside the microcontrollers and processors can detect a bus collision. The Arduino Wire library does use that information from the hardware. However, the consequences go much further and I have not seen a serious multi-Controller bus implementation yet.  
+Every advanced Arduino-user stays away from a multi-Controller bus.  
+For now, a multi-Controller I2C bus with Arduino boards is a fairy tale.
   
 9. "_The I2C bus is a standard, so the I2C bus of the Arduino Uno and the I2C bus of a MKR board or other processor are all the same standard_".  
 Not even close. The Arduino Uno and other basic Arduino boards have an extra. They have a filter for incoming signals and a slew rate limiter for outgoing signals and a large sink current. Newer Arduino boards have a processor that just uses digital pins. Sometimes resistors of 100 Ω are put in the signal lines to limit the slew rate.
