@@ -114,3 +114,14 @@ It is demanding when a basic 16MHz Arduino board is set as a I2C Target. Even if
 
 When an Arduino is set in Target mode, it could emulate a sensor or a EEPROM. It would even be possible to insert an Arduino board between a Controller and a Target and be a person-in-the-middle.
 In almost all cases this will not work. The existing Controller must allow clock pulse stretching and there can be timing issues or many other problems.
+
+To name a few:
+1. The Controller should have the same voltage levels as the Target.  
+The voltage level of the Controller can be determined by measuring the voltage of SDA and SCL when the I2C bus is not busy. Sometimes a device is 5V tolerant and sometimes a lower voltage level is no problem, but is also possible to damage a I2C device with wrong voltage levels on the bus.
+2. The Controller should allow clock pulse stretching.  
+A Arduino as a I2C Target device uses clock pulse stretching because the I2C interface uses both hardware and software. If the Controller is also a Arduino device and uses the Wire library, then it supports clock pulse stretching.
+3. The Controller should have a open-drain (or open-collector) output for SCL.  
+Since the Arduino as a I2C Target pulls the SCL low for clock pulse stretching, the SCL signal of the Controller should allow that. If the Controller has a SCL signal that is a strong signal for both high and low levels, then a shortcut will occur if a Target pulls the SCL low.
+4. The Controller should behave according to the I2C standard.  
+Some Controllers use a software implementation for the I2C signals. Those are sometimes not according to the I2C standard. It might work for an existing situation, but causes problems as soon as something else is connected to the I2C bus.
+
