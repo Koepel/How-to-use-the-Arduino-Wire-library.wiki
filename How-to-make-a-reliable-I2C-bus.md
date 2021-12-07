@@ -19,8 +19,7 @@ Most sensors are 3.3V. Connecting a 3.3V sensor to a 3.3V Arduino board works be
   
 2. Use short wires and keep SDA away from SCL.  
 On the forum we say sometimes that 50 cm is the maximum length for the I2C bus. However, when SDA and SCL are next to each other in a flat ribbon cable, then 50 cm might already be too much. When SDA is not near the SCL wire, and there are no level shifters, and all the voltage levels match, and the pullup is just right, then the length can be a few meters or more.  
-In the document "UM10204" is a paragraph "7.5 Wiring pattern of the bus lines". It shows the best order of the signals. In the 2021 version of that document it is on page 54. It shows that that SDA and SCL should not be next to each other. That  means that the Qwiic, Stemma and Gravity I2C bus and also the UEXT connector are all wrong.  
-Warning: The 2021 version of the UM10204 document from NXP is behind a login wall. Alternative public link: [UM10204.pdf](https://community.nxp.com/pwmxy87654/attachments/pwmxy87654/nxp-designs/931/1/UM10204.pdf).
+In the document "[UM10204](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)" is a paragraph "7.5 Wiring pattern of the bus lines". It shows the best order of the signals. In the 2021 version of that document it is on page 54. It shows that that SDA and SCL should not be next to each other. That  means that the Qwiic, Stemma and Gravity I2C bus and also the UEXT connector are all wrong.  
   
 ### There are many misconceptions about the I2C bus
 
