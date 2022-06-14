@@ -24,3 +24,5 @@ Nick Gammon wrote an excellent tutorial about I2C and the Arduino Wire library: 
 The I2C bus was created by Philips and that part of the company became NXP. In 2021 NXP changed the names for I2C devices to "Controller" and "Target". The "Controller" controls the I2C bus and generates the clock signal. The "Target" is for example a sensor.
 
 ***
+
+2022: These pages need a update. Too many people see the I2C bus as a communication bus, and too many projects fail when a I2C bus is used between Arduino boards.
