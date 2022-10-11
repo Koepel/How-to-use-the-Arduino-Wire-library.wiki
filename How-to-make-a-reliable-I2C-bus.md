@@ -80,7 +80,7 @@ There are chips for level shifting that amplify the signals in both directions w
 
 ### Measuring the total sink current
 
-When an empty sketch is used, with only Wire.begin() in setup(), then the shortcut current from SDA to GND and the shortcut current from SCL to GND can me measured with a multimeter. That is the sink current and should not exceed 3 mA.
+When an empty sketch is used, with only Wire.begin() in setup(), then the short circuit current from SDA to GND and the short circuit current from SCL to GND can me measured with a multimeter. That is the sink current and should not exceed 3 mA.
 ```
 #include <Wire.h>
 
