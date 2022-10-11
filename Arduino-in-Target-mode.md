@@ -121,7 +121,7 @@ The voltage level of the Controller can be determined by measuring the voltage o
 2. The Controller should allow clock pulse stretching.  
 A Arduino as a I2C Target device uses clock pulse stretching because the I2C interface uses both hardware and software. If the Controller is also a Arduino device and uses the Wire library, then it supports clock pulse stretching.
 3. The Controller should have a open-drain (or open-collector) output for SCL.  
-Since the Arduino as a I2C Target pulls the SCL low for clock pulse stretching, the SCL signal of the Controller should allow that. If the Controller has a SCL signal that is a strong signal for both high and low levels, then a shortcut will occur if a Target pulls the SCL low.
+Since the Arduino as a I2C Target pulls the SCL low for clock pulse stretching, the SCL signal of the Controller should allow that. If the Controller has a SCL signal that is a strong signal for both high and low levels, then a short circuit will occur if a Target pulls the SCL low.
 4. The Controller should behave according to the I2C standard.  
 Some Controllers use a software implementation for the I2C signals. Those are sometimes not according to the I2C standard. It might work for an existing situation, but causes problems as soon as something else is connected to the I2C bus.
 
