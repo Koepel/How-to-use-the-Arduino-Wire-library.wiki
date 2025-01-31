@@ -14,6 +14,7 @@ Hardware related:
 
 * [How to make a reliable I2C bus](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/How-to-make-a-reliable-I2C-bus).
 * [How to unlock a stuck I2C bus](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/How-to-unlock-a-stuck-I2C-bus).
+* [A I2C bus between two Arduino boards in a project with motors](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/A-I2C-bus-between-two-Arduino-boards-in-a-project-with-motors).
 
 ***
 
@@ -22,7 +23,3 @@ Nick Gammon wrote an excellent tutorial about I2C and the Arduino Wire library: 
 ***
 
 The I2C bus was created by Philips and that part of the company became NXP. In 2021 NXP changed the names for I2C devices to "Controller" and "Target". The "Controller" controls the I2C bus and generates the clock signal. The "Target" is for example a sensor.
-
-***
-
-2022: These pages need a update. Too many people see the I2C bus as a communication bus, and too many projects fail when a I2C bus is used between Arduino boards.
