@@ -5,7 +5,7 @@ On the Arduino forum, there are sometimes projects with a I2C bus between two Ar
 ## Better solutions.
 
 * The best solution is to make the whole project with a single Arduino board.
-* The Serial/UART bus has strong voltage levels and is therefor often better. If the Serial/UART bus can be upgraded to a RS-485 or Bluetooth for communication during development.
+* The Serial/UART bus has strong voltage levels and is therefor often better. The Serial/UART bus can be upgraded to a RS-485 or Bluetooth for communication during development.
 * Wireless communication can be a good solution, even if the Arduino boards are directly next to each other. The ESP32 boards have "ESP-NOW" without extra hardware.
 * Sometimes a CAN bus or other standard bus is the best solution.
 
