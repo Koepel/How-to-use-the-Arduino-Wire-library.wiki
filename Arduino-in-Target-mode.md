@@ -3,7 +3,7 @@ The Arduino boards and compatible boards that support the I2C Target mode might 
 
 The I2C bus is not the best bus to transfer data between processors. Serial/UART communication is easier and often better.
 
-In Target mode the Arduino board can receive data or respond to a request.
+In Target mode the Arduino board can receive data or respond to a request. The Target mode for a Raspberry Pi makes use of the multitasking system and is reliable. The Target mode for the ESP32 gets better with newer variants.
 
 ## Receive data
 
