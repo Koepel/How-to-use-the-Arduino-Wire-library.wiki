@@ -14,7 +14,7 @@ Hardware related:
 
 * [How to make a reliable I2C bus](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/How-to-make-a-reliable-I2C-bus).
 * [How to unlock a stuck I2C bus](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/How-to-unlock-a-stuck-I2C-bus).
-* [A I2C bus between two Arduino boards in a project with motors](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/A-I2C-bus-between-two-Arduino-boards-in-a-project-with-motors).
+* [A I2C bus between two Arduino boards in a project with motors.](https://github.com/Koepel/How-to-use-the-Arduino-Wire-library/wiki/A-I2C-bus-between-two-Arduino-boards-in-a-project-with-motors.)
 
 ***
 
