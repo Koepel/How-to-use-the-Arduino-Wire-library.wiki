@@ -8,7 +8,7 @@ For example when the SDA signal is held low by a I2C device, then the I2C bus is
 
 ### SDA is kept low
 
-To be able to create clock pulses, it is best to turn off the Arduino Wire control of the SDA and SCL pins with Wire.end().  
+To be able to create clock pulses, it is best to turn off the Wire library control of the SDA and SCL pins with Wire.end().  
 The Arduino pins can toggle between high impedance and a strong low output, thus creating a open-source output.  
 About 9 clock pulses should be enough, but there are non-standard I2C devices for 16-bit data. That would require 17 clock pulses. With a few extra, that makes 20 clock pulses.
 
