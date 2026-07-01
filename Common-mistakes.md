@@ -67,3 +67,8 @@ Is it bad to clear the buffer? No, not at all.
 In 2011 the Arduino IDE got to version 1.0 and one of the many changes was renaming the Wire.receive() to Wire.read() and Wire.send() to Wire.write(). Today, there is still new code written that checks if the version is below 1.0 and then uses the Wire.receive() and Wire.send().
 
 No one uses an Arduino IDE version below 1.0 anymore. The new code or new library is probably not even compatible with that old Arduino version.
+
+***
+
+## In 2026
+In 2026, AI seems to be obsessed to add waiting after a Wire.requestFrom() as in common mistake #1. I tried to reason with AI and tell that the function is blocking and it is impossible that more data comes in after the Wire.requestFrom() has returned. AI agrees with me, but also insists that the nonsense code to wait must be used.
