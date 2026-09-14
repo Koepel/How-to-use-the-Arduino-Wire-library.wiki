@@ -26,7 +26,7 @@ Read more about the buffer size: [Buffer size of the Wire library](https://githu
 | Function  | Parameters | Return value | notes |
 | ------------- | ------------- | ------------- | ------------- |
 | Wire.beginTransmission() | 1. The I2C address. | - | - |
-| Wire.write() | 1. A byte or a zero-terminated string or a pointer. <br>2. The number of bytes when the first parameter is a pointer. | - | The return value tells if the data fits in the buffer. There is no need to use it. If the buffer size is unknown, then Wire.availableForWrite() tells how large the buffer is. |
+| Wire.write() | 1. A byte or a zero-terminated string or a pointer. <br>2. The number of bytes when the first parameter is a pointer. | - | The return value should tell if the data fits in the buffer, but sometimes that number is not reliable due to a bug. There is no need to use the return value. If the buffer size is unknown, then Wire.availableForWrite() tells how large the buffer is. |
 | Wire.endTransmission() | 1. false for a repeated start. | An error code, 0 is no error. | The parameter is for the STOP condition. When the parameter is false then there is no STOP and the next START will be a repeated start. |
 
 ***
